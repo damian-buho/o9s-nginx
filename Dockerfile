@@ -428,7 +428,7 @@ RUN chown "${B19_UID}:0" "${B19_HOME}" && chown --recursive "${B19_UID}:0" "${XD
 USER ${B19_UID}
 
 COPY --chown=${B19_UID}:${B19_GID} .container/user/app/ /app/
-COPY --chown=${B19_UID}:${B19_GID} .container/user/build.d/ /build.d/
+COPY .container/user/build.d/ /build.d/
 COPY .container/user/command.d/ /command.d/
 COPY .container/user/entrypoint.d/ /entrypoint.d/
 COPY .container/user/healthcheck.d/ /healthcheck.d/
