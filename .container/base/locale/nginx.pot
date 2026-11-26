@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: MIT
 msgid ""
 msgstr ""
-"Project-Id-Version: nginx development\n"
+"Project-Id-Version: nginx 0.27.0-1-g5165612\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/o9s-nginx/issues\n"
-"POT-Creation-Date: 2026-11-08 16:25+0000\n"
+"POT-Creation-Date: 2026-11-26 02:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -263,19 +263,19 @@ msgstr ""
 msgid "No redirects file at %s, map left empty (%s)"
 msgstr ""
 
-#: .container/user/entrypoint.d/0910-redirects.sh:34
+#: .container/user/entrypoint.d/0910-redirects.sh:35
 msgid "Skipping unsupported line in %s: %s (%s)"
 msgstr ""
 
-#: .container/user/entrypoint.d/0910-redirects.sh:38
+#: .container/user/entrypoint.d/0910-redirects.sh:39
 msgid "Skipping %s: status %s is not 301, 302, 307 or 308 (%s)"
 msgstr ""
 
-#: .container/user/entrypoint.d/0910-redirects.sh:48
+#: .container/user/entrypoint.d/0910-redirects.sh:49
 msgid "Skipping duplicate %s → %s, already sent to %s (%s)"
 msgstr ""
 
-#: .container/user/entrypoint.d/0910-redirects.sh:58
+#: .container/user/entrypoint.d/0910-redirects.sh:59
 msgid "Serving %s redirect(s) from %s (%s)"
 msgstr ""
 
