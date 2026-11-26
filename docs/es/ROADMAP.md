@@ -11,12 +11,6 @@ SPDX-License-Identifier: MIT
 
 ## Hoja de ruta del proyecto
 
-### Recarga en vivo sin cortar conexiones
-
-- **Problema.** La configuración minijinja se renderiza solo al arrancar, así que cambiar cualquier valor `O9S_NGINX_*` o archivo de include significa reiniciar el contenedor y cortar las peticiones en vuelo.
-- **En estudio.** Reenviar SIGHUP (y una vigilancia inotify opcional del árbol de includes) para re-renderizar las plantillas `.j2` y correr `nginx -s reload`, actualizando escuchadores y bloques server sin reiniciar el proceso.
-- **Depende de.** La señal de recarga nativa de nginx; el paso de render ya invocado al arrancar; el reenvío de señal de grupo de tini.
-
 ### Identificador de petición y contexto de traza en los registros de acceso
 
 - **Problema.** El módulo OTel emite trazas y hay un formato de registro JSON definido, pero los registros de acceso usan un formato de texto fijo sin identificador de petición ni traza, así que una línea de registro no puede atarse a su traza al depurar.

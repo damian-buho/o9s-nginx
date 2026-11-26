@@ -35,6 +35,7 @@ Gracias a: Igor Sysoev and Nginx, Inc.
 - Base para imágenes basadas en nginx
 - Páginas de error localizadas y autosuficientes
 - HTTP/3 (QUIC)
+- Recarga en vivo de la configuración
 - Tipos de contenido y caché correctos
 - Trazas OpenTelemetry y registros de acceso en JSON
 - Indicaciones de recursos automáticas

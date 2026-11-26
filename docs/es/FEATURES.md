@@ -65,6 +65,13 @@ SPDX-License-Identifier: MIT
 - HTTP/2 y HTTP/3 comparten un mismo puerto.
 - Las opciones de transporte QUIC y de socket se ajustan en tiempo de ejecución para servidores con mucho tráfico.
 
+### Recarga en vivo de la configuración
+
+- Las ediciones de las plantillas del árbol de configuración vuelven a renderizar y recargan nginx sin reiniciar el proceso y sin cortar las conexiones abiertas.
+- Una vigilancia del sistema de archivos reacciona a las plantillas guardadas; una señal de recarga renderiza primero y recarga después.
+- Una comprobación de configuración fallida mantiene sirviendo la configuración anterior; la vigilancia se rearma sola tras un desbordamiento.
+- Desactivada por defecto; un solo interruptor la activa.
+
 ### Tipos de contenido y caché correctos
 
 - El texto se sirve como UTF-8, así los caracteres acentuados se muestran bien en texto plano, Markdown y CSV.
