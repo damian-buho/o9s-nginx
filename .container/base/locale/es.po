@@ -182,19 +182,16 @@ msgid "Prepared %s and %s"
 msgstr "%s y %s preparados"
 
 #: .container/user/entrypoint.d/0800-scan-preload-assets.sh:17
-#, fuzzy
 msgid "Scanning for preload-hints assets in %s (%s)"
-msgstr "Escaneando recursos de preload-hints en %s"
+msgstr "Buscando recursos de preload-hints en %s (%s)"
 
 #: .container/user/entrypoint.d/0800-scan-preload-assets.sh:50
-#, fuzzy
 msgid "Found %s assets, saved to %s (%s)"
-msgstr "Encontrados %s recursos, guardados en %s"
+msgstr "Encontrados %s recursos, guardados en %s (%s)"
 
 #: .container/user/entrypoint.d/0800-scan-preload-assets.sh:52
-#, fuzzy
 msgid "%s does not exist (%s)"
-msgstr "%s no existe."
+msgstr "%s no existe (%s)"
 
 #: .container/user/entrypoint.d/0800-update-realip-sources.sh:17
 msgid "Fetching Cloudflare IPs..."
@@ -222,7 +219,7 @@ msgstr "IPs de CDN para %s guardadas en %s"
 
 #: .container/user/entrypoint.d/0800-update-realip-sources.sh:124
 msgid "Real-IP header for %s mode: %s"
-msgstr ""
+msgstr "Cabecera de IP real para el modo %s: %s"
 
 #: .container/user/entrypoint.d/0800-update-realip-sources.sh:128
 msgid "%s is read-only, skipping configuration generation"
@@ -237,39 +234,33 @@ msgstr ""
 msgid ""
 "Refusing to start: unknown provider %s, want cloudflare, akamai, fastly or "
 "aws"
-msgstr ""
+msgstr "Se rechaza el arranque: proveedor desconocido %s; se espera cloudflare, akamai, fastly o aws"
 
 #: .container/user/entrypoint.d/0810-realip-extra.sh:71
 msgid ""
 "Extra edge range fetch failed for %s, keeping the remaining sources only"
-msgstr ""
+msgstr "Falló la descarga de rangos adicionales del borde para %s; se conservan solo las fuentes restantes"
 
 #: .container/user/entrypoint.d/0810-realip-extra.sh:91
 msgid "Extra trusted real-IP peers: %s"
-msgstr ""
+msgstr "Pares real-IP de confianza adicionales: %s"
 
 #: .container/user/entrypoint.d/0900-csp-hashes.sh:26
-#, fuzzy
 msgid ""
 "No token directory at %s, serving the configured directives unchanged (%s)"
-msgstr ""
-"No hay directorio de tokens en %s; se sirven las directivas configuradas sin "
-"cambios"
+msgstr "No hay directorio de tokens en %s; se sirven las directivas configuradas sin cambios (%s)"
 
 #: .container/user/entrypoint.d/0900-csp-hashes.sh:34
-#, fuzzy
 msgid "Ignoring %s: %s is not a directive this image renders (%s)"
-msgstr "Se ignora %s: %s no es una directiva que esta imagen renderice"
+msgstr "Se ignora %s: %s no es una directiva que esta imagen renderiza (%s)"
 
 #: .container/user/entrypoint.d/0900-csp-hashes.sh:39
-#, fuzzy
 msgid "Skipping %s: it carries no tokens (%s)"
-msgstr "Se omite %s: no contiene ningún token"
+msgstr "Se omite %s: no contiene ningún token (%s)"
 
 #: .container/user/entrypoint.d/0900-csp-hashes.sh:46
-#, fuzzy
 msgid "Serving %s token(s) from %s in %s (%s)"
-msgstr "Se añadieron %s token(s) de %s a %s"
+msgstr "Se sirven %s token(s) desde %s en %s (%s)"
 
 #: .container/user/entrypoint.d/0910-redirects.sh:20
 msgid "enable-redirects not in O9S_NGINX_INCLUDE_OPTIONAL, map left empty (%s)"
@@ -300,59 +291,56 @@ msgstr "Se sirven %s redirección(es) de %s (%s)"
 #: .container/user/entrypoint.d/0920-csp-watch.sh:20
 #: .container/user/entrypoint.d/4910-live-reload-watch.sh:16
 msgid "Re-rendering after %s"
-msgstr ""
+msgstr "Volviendo a renderizar tras %s"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:26
 #: .container/user/entrypoint.d/4910-live-reload-watch.sh:24
 msgid "Reloaded after %s"
-msgstr ""
+msgstr "Recargado tras %s"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:28
 #: .container/user/entrypoint.d/4910-live-reload-watch.sh:26
 msgid "Config tested, nginx not running yet after %s"
-msgstr ""
+msgstr "Configuración comprobada; nginx aún no se está ejecutando tras %s"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:32
 #: .container/user/entrypoint.d/4910-live-reload-watch.sh:30
 msgid "Config test failed after %s, keeping the old config"
-msgstr ""
+msgstr "Falló la comprobación de configuración tras %s; se conserva la configuración anterior"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:77
-#, fuzzy
 msgid "%s changed; refreshing the policy (%s)"
-msgstr "%s cambió; recomprimiendo"
+msgstr "%s cambió; se actualiza la política (%s)"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:114
 #: .container/user/entrypoint.d/1310-precompress-watch.sh:33
 #: .container/user/entrypoint.d/4910-live-reload-watch.sh:43
 msgid "%s missing, waiting for mount"
-msgstr ""
+msgstr "Falta %s; se espera el montaje"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:127
 msgid "Policy watch ended, re-arming (%s)"
-msgstr ""
+msgstr "La vigilancia de política terminó; se rearma (%s)"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:141
 msgid "CSP watch disabled: immutable image never re-renders"
-msgstr ""
+msgstr "Vigilancia de CSP desactivada: una imagen inmutable nunca se vuelve a renderizar"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:144
 msgid "SIGHUP refreshes the policy before reloading"
-msgstr ""
+msgstr "SIGHUP actualiza la política antes de recargar"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:145
 msgid "o9s_nginx_csp_reload"
-msgstr ""
+msgstr "o9s_nginx_csp_reload"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:148
-#, fuzzy
 msgid "Watching %s for policy changes"
-msgstr "Vigilando %s en busca de cambios cada %ss"
+msgstr "Vigilando %s en busca de cambios de política"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:151
-#, fuzzy
 msgid "Polling %s for policy changes every %ss (no inotifywait)"
-msgstr "Vigilando %s en busca de cambios cada %ss"
+msgstr "Sondeando %s en busca de cambios de política cada %ss (sin inotifywait)"
 
 #: .container/user/entrypoint.d/1310-precompress-watch.sh:21
 #: .container/user/entrypoint.d/1310-precompress-watch.sh:44
@@ -363,42 +351,39 @@ msgstr "%s cambió; recomprimiendo"
 #: .container/user/entrypoint.d/1310-precompress-watch.sh:48
 #: .container/user/entrypoint.d/4910-live-reload-watch.sh:52
 msgid "%s watch ended, re-arming"
-msgstr ""
+msgstr "La vigilancia de %s terminó; se rearma"
 
 #: .container/user/entrypoint.d/1310-precompress-watch.sh:59
 msgid "precompress_watch_poll"
-msgstr ""
+msgstr "precompress_watch_poll"
 
 #: .container/user/entrypoint.d/1310-precompress-watch.sh:63
-#, fuzzy
 msgid "Watching %s for moves of %s"
-msgstr "Vigilando %s en busca de cambios cada %ss"
+msgstr "Vigilando %s en busca de cambios de destino de %s"
 
 #: .container/user/entrypoint.d/1310-precompress-watch.sh:66
-#, fuzzy
 msgid "Watching %s for changes every %ss (no inotifywait)"
-msgstr "Vigilando %s en busca de cambios cada %ss"
+msgstr "Vigilando %s en busca de cambios cada %ss (sin inotifywait)"
 
 #: .container/user/entrypoint.d/4910-live-reload-watch.sh:63
 msgid "Live reload disabled: immutable image never re-renders"
-msgstr ""
+msgstr "Recarga en vivo desactivada: una imagen inmutable nunca se vuelve a renderizar"
 
 #: .container/user/entrypoint.d/4910-live-reload-watch.sh:67
 msgid "SIGHUP re-renders before reloading"
-msgstr ""
+msgstr "SIGHUP vuelve a renderizar antes de recargar"
 
 #: .container/user/entrypoint.d/4910-live-reload-watch.sh:69
 msgid "live_reload_render"
-msgstr ""
+msgstr "live_reload_render"
 
 #: .container/user/entrypoint.d/4910-live-reload-watch.sh:73
-#, fuzzy
 msgid "Watching %s for template changes"
-msgstr "Vigilando %s en busca de cambios cada %ss"
+msgstr "Vigilando %s en busca de cambios en las plantillas"
 
 #: .container/user/entrypoint.d/4910-live-reload-watch.sh:75
 msgid "Live reload watch needs inotifywait, HUP re-render still active"
-msgstr ""
+msgstr "La vigilancia de recarga en vivo necesita inotifywait; el re-render por HUP sigue activo"
 
 #: .container/user/entrypoint.d/5000-start.sh:9
 msgid "Starting server"
