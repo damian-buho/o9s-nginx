@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: MIT
 msgid ""
 msgstr ""
-"Project-Id-Version: nginx 0.27.0-1-g5165612\n"
+"Project-Id-Version: nginx 0.27.0-6-g906ed8f\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/o9s-nginx/issues\n"
-"POT-Creation-Date: 2026-11-26 02:25+0000\n"
+"POT-Creation-Date: 2026-11-27 15:21+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
