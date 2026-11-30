@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o9s-nginx\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/o9s-nginx/issues\n"
-"POT-Creation-Date: 2026-11-26 02:25+0000\n"
+"POT-Creation-Date: 2026-11-30 18:08+0000\n"
 "PO-Revision-Date: 2026-02-18 00:00+0000\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Spanish\n"
@@ -234,12 +234,16 @@ msgstr ""
 msgid ""
 "Refusing to start: unknown provider %s, want cloudflare, akamai, fastly or "
 "aws"
-msgstr "Se rechaza el arranque: proveedor desconocido %s; se espera cloudflare, akamai, fastly o aws"
+msgstr ""
+"Se rechaza el arranque: proveedor desconocido %s; se espera cloudflare, "
+"akamai, fastly o aws"
 
 #: .container/user/entrypoint.d/0810-realip-extra.sh:71
 msgid ""
 "Extra edge range fetch failed for %s, keeping the remaining sources only"
-msgstr "Falló la descarga de rangos adicionales del borde para %s; se conservan solo las fuentes restantes"
+msgstr ""
+"Falló la descarga de rangos adicionales del borde para %s; se conservan solo "
+"las fuentes restantes"
 
 #: .container/user/entrypoint.d/0810-realip-extra.sh:91
 msgid "Extra trusted real-IP peers: %s"
@@ -248,7 +252,9 @@ msgstr "Pares real-IP de confianza adicionales: %s"
 #: .container/user/entrypoint.d/0900-csp-hashes.sh:26
 msgid ""
 "No token directory at %s, serving the configured directives unchanged (%s)"
-msgstr "No hay directorio de tokens en %s; se sirven las directivas configuradas sin cambios (%s)"
+msgstr ""
+"No hay directorio de tokens en %s; se sirven las directivas configuradas sin "
+"cambios (%s)"
 
 #: .container/user/entrypoint.d/0900-csp-hashes.sh:34
 msgid "Ignoring %s: %s is not a directive this image renders (%s)"
@@ -289,24 +295,22 @@ msgid "Serving %s redirect(s) from %s (%s)"
 msgstr "Se sirven %s redirección(es) de %s (%s)"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:20
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:16
 msgid "Re-rendering after %s"
 msgstr "Volviendo a renderizar tras %s"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:26
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:24
 msgid "Reloaded after %s"
 msgstr "Recargado tras %s"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:28
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:26
 msgid "Config tested, nginx not running yet after %s"
 msgstr "Configuración comprobada; nginx aún no se está ejecutando tras %s"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:32
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:30
 msgid "Config test failed after %s, keeping the old config"
-msgstr "Falló la comprobación de configuración tras %s; se conserva la configuración anterior"
+msgstr ""
+"Falló la comprobación de configuración tras %s; se conserva la configuración "
+"anterior"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:77
 msgid "%s changed; refreshing the policy (%s)"
@@ -314,7 +318,6 @@ msgstr "%s cambió; se actualiza la política (%s)"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:114
 #: .container/user/entrypoint.d/1310-precompress-watch.sh:33
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:43
 msgid "%s missing, waiting for mount"
 msgstr "Falta %s; se espera el montaje"
 
@@ -324,7 +327,9 @@ msgstr "La vigilancia de política terminó; se rearma (%s)"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:141
 msgid "CSP watch disabled: immutable image never re-renders"
-msgstr "Vigilancia de CSP desactivada: una imagen inmutable nunca se vuelve a renderizar"
+msgstr ""
+"Vigilancia de CSP desactivada: una imagen inmutable nunca se vuelve a "
+"renderizar"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:144
 msgid "SIGHUP refreshes the policy before reloading"
@@ -340,7 +345,8 @@ msgstr "Vigilando %s en busca de cambios de política"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:151
 msgid "Polling %s for policy changes every %ss (no inotifywait)"
-msgstr "Sondeando %s en busca de cambios de política cada %ss (sin inotifywait)"
+msgstr ""
+"Sondeando %s en busca de cambios de política cada %ss (sin inotifywait)"
 
 #: .container/user/entrypoint.d/1310-precompress-watch.sh:21
 #: .container/user/entrypoint.d/1310-precompress-watch.sh:44
@@ -349,7 +355,6 @@ msgid "%s changed; recompressing"
 msgstr "%s cambió; recomprimiendo"
 
 #: .container/user/entrypoint.d/1310-precompress-watch.sh:48
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:52
 msgid "%s watch ended, re-arming"
 msgstr "La vigilancia de %s terminó; se rearma"
 
@@ -364,26 +369,6 @@ msgstr "Vigilando %s en busca de cambios de destino de %s"
 #: .container/user/entrypoint.d/1310-precompress-watch.sh:66
 msgid "Watching %s for changes every %ss (no inotifywait)"
 msgstr "Vigilando %s en busca de cambios cada %ss (sin inotifywait)"
-
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:63
-msgid "Live reload disabled: immutable image never re-renders"
-msgstr "Recarga en vivo desactivada: una imagen inmutable nunca se vuelve a renderizar"
-
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:67
-msgid "SIGHUP re-renders before reloading"
-msgstr "SIGHUP vuelve a renderizar antes de recargar"
-
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:69
-msgid "live_reload_render"
-msgstr "live_reload_render"
-
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:73
-msgid "Watching %s for template changes"
-msgstr "Vigilando %s en busca de cambios en las plantillas"
-
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:75
-msgid "Live reload watch needs inotifywait, HUP re-render still active"
-msgstr "La vigilancia de recarga en vivo necesita inotifywait; el re-render por HUP sigue activo"
 
 #: .container/user/entrypoint.d/5000-start.sh:9
 msgid "Starting server"
@@ -432,6 +417,25 @@ msgstr "Brotli en paralelo con nivel %s"
 #: .container/user/command.d/compress-static-assets:109
 msgid "Parallel zstd with level %s"
 msgstr "Zstd en paralelo con nivel %s"
+
+#~ msgid "Live reload disabled: immutable image never re-renders"
+#~ msgstr ""
+#~ "Recarga en vivo desactivada: una imagen inmutable nunca se vuelve a "
+#~ "renderizar"
+
+#~ msgid "SIGHUP re-renders before reloading"
+#~ msgstr "SIGHUP vuelve a renderizar antes de recargar"
+
+#~ msgid "live_reload_render"
+#~ msgstr "live_reload_render"
+
+#~ msgid "Watching %s for template changes"
+#~ msgstr "Vigilando %s en busca de cambios en las plantillas"
+
+#~ msgid "Live reload watch needs inotifywait, HUP re-render still active"
+#~ msgstr ""
+#~ "La vigilancia de recarga en vivo necesita inotifywait; el re-render por "
+#~ "HUP sigue activo"
 
 #~ msgid "Run %s"
 #~ msgstr "Ejecutar %s"

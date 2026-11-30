@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: MIT
 msgid ""
 msgstr ""
-"Project-Id-Version: nginx 0.27.0-6-g906ed8f\n"
+"Project-Id-Version: nginx 0.27.0-18-gaf6950d\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/o9s-nginx/issues\n"
-"POT-Creation-Date: 2026-11-27 15:21+0000\n"
+"POT-Creation-Date: 2026-11-30 18:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -280,22 +280,18 @@ msgid "Serving %s redirect(s) from %s (%s)"
 msgstr ""
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:20
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:16
 msgid "Re-rendering after %s"
 msgstr ""
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:26
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:24
 msgid "Reloaded after %s"
 msgstr ""
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:28
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:26
 msgid "Config tested, nginx not running yet after %s"
 msgstr ""
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:32
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:30
 msgid "Config test failed after %s, keeping the old config"
 msgstr ""
 
@@ -305,7 +301,6 @@ msgstr ""
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:114
 #: .container/user/entrypoint.d/1310-precompress-watch.sh:33
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:43
 msgid "%s missing, waiting for mount"
 msgstr ""
 
@@ -340,7 +335,6 @@ msgid "%s changed; recompressing"
 msgstr ""
 
 #: .container/user/entrypoint.d/1310-precompress-watch.sh:48
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:52
 msgid "%s watch ended, re-arming"
 msgstr ""
 
@@ -354,26 +348,6 @@ msgstr ""
 
 #: .container/user/entrypoint.d/1310-precompress-watch.sh:66
 msgid "Watching %s for changes every %ss (no inotifywait)"
-msgstr ""
-
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:63
-msgid "Live reload disabled: immutable image never re-renders"
-msgstr ""
-
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:67
-msgid "SIGHUP re-renders before reloading"
-msgstr ""
-
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:69
-msgid "live_reload_render"
-msgstr ""
-
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:73
-msgid "Watching %s for template changes"
-msgstr ""
-
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:75
-msgid "Live reload watch needs inotifywait, HUP re-render still active"
 msgstr ""
 
 #: .container/user/entrypoint.d/5000-start.sh:9

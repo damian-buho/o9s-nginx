@@ -235,7 +235,6 @@ All 200+ `O9S_NGINX_*` env vars are declared with defaults in the Dockerfile `EN
 | `O9S_NGINX_NEGOTIATE_AVIF`         | Accept: image/avif serves the prebuilt .avif sibling (default N)         |
 | `O9S_NGINX_NEGOTIATE_WEBP`         | Accept: image/webp serves the prebuilt .webp sibling (default N)         |
 | `O9S_NGINX_LISTEN_*`               | Socket options (reuseport, deferred, backlog, etc.)                      |
-| `O9S_NGINX_LIVE_RELOAD_*`          | Live config reload (enabled, dir, debounce, HUP re-render)               |
 | `O9S_NGINX_SSL_*`                  | TLS protocols, ciphers, session settings                                 |
 | `O9S_NGINX_ACCESS_LOG`             | Full `access_log` value; empty = on at info/debug, `off` below           |
 | `O9S_NGINX_LOG_NOT_FOUND`          | `log_not_found`: a missing file is an error-log line (default `off`)     |
@@ -349,29 +348,11 @@ is correct.
 | `0920-csp-watch.sh`             | Watch token dir + served path; re-merge and reload                         |
 | `1300-precompress-assets.sh`    | Pre-compress static assets if enabled                                      |
 | `1310-precompress-watch.sh`     | Watch `O9S_NGINX_PRECOMPRESS_DIR` with inotify; recompress on retarget     |
-| `4910-live-reload-watch.sh`     | Watch config tree with inotify; re-render and reload on template/SIGHUP    |
 | `5000-start.sh`                 | `b19-exec --name nginx --stdout-level warn --stderr-level warn -- nginx`   |
 
 ## Log formats
 
 `5000-start.sh` names the payload `nginx`, so under `B19_LOG_FORMAT=json` every `error_log` line arrives as a `b19-log` object tagged `nginx` with the native line in `msg`, while the access log, on by default at info/debug, is `json_combined` and passes through untouched. The image labels say so for collectors: `org.o9s.log.format=json` for untagged lines and `org.o9s.log.format.nginx=nginx-error` for the tag; o9s/alloy picks its parser from them. nginx has no format for `error_log`, so the fields come from that parser.
-
-## Live reload
-
-`O9S_NGINX_LIVE_RELOAD_ENABLED=Y` backgrounds an inotify watch on
-`O9S_NGINX_LIVE_RELOAD_DIR` (default `${XDG_CONFIG_HOME}`) that re-renders the
-templates (`parallel-j2`, the same step startup runs), tests the config
-(`nginx -t`) and reloads (`nginx -s reload`, zero-downtime) whenever a `.j2`
-template is saved. Only `.j2` sources match, so the render’s own outputs never
-re-trigger it; saves arriving together batch into one render via
-`O9S_NGINX_LIVE_RELOAD_DEBOUNCE` (default `2` seconds). A failed test keeps the
-old config serving, and the watch re-arms itself after an overflow with one
-converge render. `O9S_NGINX_LIVE_RELOAD_ON_HUP=Y` (default) replaces the
-`0000` HUP forward with a re-render-then-reload, so `docker kill -s HUP` picks
-up mounted template edits too. Skipped when `${B19_RUNTIME_PATH}` is read-only, and the reload
-is skipped while nginx is not up yet (startup covers that window). Every
-re-render path re-merges the CSP tokens and re-scans the preload hints first,
-so a reload never serves a fresh config with a stale derived value.
 
 ## Commands
 
@@ -456,7 +437,6 @@ a duplicate `location` fails `nginx -t` and the container never becomes healthy.
 1. `1400-error-pages.sh` — verify every language dir holds all 10 error pages
 1. `2000-apt-versions.sh` — verify brotli and inotifywait binaries
 1. `2000-check-nginx-version.sh` — verify nginx binary
-1. `4910-live-reload-watch.sh` — template edit re-renders and reloads, bad config does not
 
 Async `test.d` assertions poll with a deadline, never single-check: a watch effect lands after its trigger marker.
 

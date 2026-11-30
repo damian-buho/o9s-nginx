@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o9s-nginx\n"
 "Report-Msgid-Bugs-To: https://github.com/damian-buho/o9s-nginx/issues\n"
-"POT-Creation-Date: 2026-11-26 02:25+0000\n"
+"POT-Creation-Date: 2026-11-30 18:08+0000\n"
 "PO-Revision-Date: 2026-02-18 00:00+0000\n"
 "Last-Translator: b19 team\n"
 "Language-Team: Ukrainian\n"
@@ -232,12 +232,16 @@ msgstr "%s лише для читання, завантаження додатк
 msgid ""
 "Refusing to start: unknown provider %s, want cloudflare, akamai, fastly or "
 "aws"
-msgstr "Відмова запуску: невідомий постачальник %s; очікується cloudflare, akamai, fastly або aws"
+msgstr ""
+"Відмова запуску: невідомий постачальник %s; очікується cloudflare, akamai, "
+"fastly або aws"
 
 #: .container/user/entrypoint.d/0810-realip-extra.sh:71
 msgid ""
 "Extra edge range fetch failed for %s, keeping the remaining sources only"
-msgstr "Не вдалося завантажити додаткові діапазони edge для %s; збережено лише решту джерел"
+msgstr ""
+"Не вдалося завантажити додаткові діапазони edge для %s; збережено лише решту "
+"джерел"
 
 #: .container/user/entrypoint.d/0810-realip-extra.sh:91
 msgid "Extra trusted real-IP peers: %s"
@@ -246,7 +250,8 @@ msgstr "Додаткові довірені real-IP вузли: %s"
 #: .container/user/entrypoint.d/0900-csp-hashes.sh:26
 msgid ""
 "No token directory at %s, serving the configured directives unchanged (%s)"
-msgstr "Немає каталогу токенів у %s, налаштовані директиви подаються без змін (%s)"
+msgstr ""
+"Немає каталогу токенів у %s, налаштовані директиви подаються без змін (%s)"
 
 #: .container/user/entrypoint.d/0900-csp-hashes.sh:34
 msgid "Ignoring %s: %s is not a directive this image renders (%s)"
@@ -285,24 +290,21 @@ msgid "Serving %s redirect(s) from %s (%s)"
 msgstr "Обслуговується переспрямувань: %s з %s (%s)"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:20
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:16
 msgid "Re-rendering after %s"
 msgstr "Повторне відтворення після %s"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:26
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:24
 msgid "Reloaded after %s"
 msgstr "Перезавантажено після %s"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:28
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:26
 msgid "Config tested, nginx not running yet after %s"
 msgstr "Конфігурацію перевірено; nginx ще не працює після %s"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:32
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:30
 msgid "Config test failed after %s, keeping the old config"
-msgstr "Перевірка конфігурації не вдалася після %s; збережено стару конфігурацію"
+msgstr ""
+"Перевірка конфігурації не вдалася після %s; збережено стару конфігурацію"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:77
 msgid "%s changed; refreshing the policy (%s)"
@@ -310,7 +312,6 @@ msgstr "%s змінено; оновлення політики (%s)"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:114
 #: .container/user/entrypoint.d/1310-precompress-watch.sh:33
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:43
 msgid "%s missing, waiting for mount"
 msgstr "%s відсутнє; очікування на монтування"
 
@@ -320,7 +321,9 @@ msgstr "Спостереження за політикою завершилос�
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:141
 msgid "CSP watch disabled: immutable image never re-renders"
-msgstr "Спостереження за CSP вимкнено: незмінний образ ніколи не відтворюється повторно"
+msgstr ""
+"Спостереження за CSP вимкнено: незмінний образ ніколи не відтворюється "
+"повторно"
 
 #: .container/user/entrypoint.d/0920-csp-watch.sh:144
 msgid "SIGHUP refreshes the policy before reloading"
@@ -345,7 +348,6 @@ msgid "%s changed; recompressing"
 msgstr "%s змінено; повторне стиснення"
 
 #: .container/user/entrypoint.d/1310-precompress-watch.sh:48
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:52
 msgid "%s watch ended, re-arming"
 msgstr "Спостереження за %s завершилося; перезапуск"
 
@@ -360,26 +362,6 @@ msgstr "Стеження за %s на предмет змін призначен
 #: .container/user/entrypoint.d/1310-precompress-watch.sh:66
 msgid "Watching %s for changes every %ss (no inotifywait)"
 msgstr "Стеження за %s на предмет змін кожні %sс (без inotifywait)"
-
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:63
-msgid "Live reload disabled: immutable image never re-renders"
-msgstr "Живе перезавантаження вимкнено: незмінний образ ніколи не відтворюється повторно"
-
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:67
-msgid "SIGHUP re-renders before reloading"
-msgstr "SIGHUP відтворює повторно перед перезавантаженням"
-
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:69
-msgid "live_reload_render"
-msgstr "live_reload_render"
-
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:73
-msgid "Watching %s for template changes"
-msgstr "Стеження за %s на предмет змін шаблонів"
-
-#: .container/user/entrypoint.d/4910-live-reload-watch.sh:75
-msgid "Live reload watch needs inotifywait, HUP re-render still active"
-msgstr "Спостереженню за живим перезавантаженням потрібен inotifywait; повторне відтворення за HUP працює"
 
 #: .container/user/entrypoint.d/5000-start.sh:9
 msgid "Starting server"
@@ -428,6 +410,25 @@ msgstr "Паралельний brotli з рівнем %s"
 #: .container/user/command.d/compress-static-assets:109
 msgid "Parallel zstd with level %s"
 msgstr "Паралельний zstd з рівнем %s"
+
+#~ msgid "Live reload disabled: immutable image never re-renders"
+#~ msgstr ""
+#~ "Живе перезавантаження вимкнено: незмінний образ ніколи не відтворюється "
+#~ "повторно"
+
+#~ msgid "SIGHUP re-renders before reloading"
+#~ msgstr "SIGHUP відтворює повторно перед перезавантаженням"
+
+#~ msgid "live_reload_render"
+#~ msgstr "live_reload_render"
+
+#~ msgid "Watching %s for template changes"
+#~ msgstr "Стеження за %s на предмет змін шаблонів"
+
+#~ msgid "Live reload watch needs inotifywait, HUP re-render still active"
+#~ msgstr ""
+#~ "Спостереженню за живим перезавантаженням потрібен inotifywait; повторне "
+#~ "відтворення за HUP працює"
 
 #~ msgid "Run %s"
 #~ msgstr "Запустити %s"
