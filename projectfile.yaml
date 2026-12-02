@@ -109,6 +109,7 @@ org:
             name: http
             path: /
             protocol: tcp
+            speaks: http
     architecture:
       - amd64
       - arm64
@@ -124,6 +125,17 @@ org:
       fragments:
         parents:
           - url: ssh://git@kiota.ch/b19/ubuntu.git
+    deploy:
+      default:
+        site:
+          runs: nginx
+          shape: scalable
+          size: micro
+          offers:
+            web:
+              port: http
+              to: everyone
+              at: ${domain}
     status: maintained
 repositories:
   - branch: main
