@@ -63,28 +63,45 @@ Guarda esto como `compose.yaml`:
 
 services:
   site:
+    # primary ref of org.projectfile.sinks
     image: docker.io/damianbuho/o9s-nginx:latest
+    # shape scalable ← org.projectfile.deploy.default.site.shape
     restart: "unless-stopped"
+    # secure default; org.projectfile.bridge.compose.example.read-only: false disables
     read_only: true
+    # secure default
     cap_drop: [ALL]
+    # secure default
     security_opt: [no-new-privileges:true]
     tmpfs:
+      # a quarter of the memory, size micro ← org.projectfile.deploy.default.site.size
       - /tmp:size=64m
+      # an eighth of the memory, size micro ← org.projectfile.deploy.default.site.size
       - /run/b19:size=32m
     deploy:
       resources:
         limits:
+          # size micro ← org.projectfile.deploy.default.site.size
           cpus: "0.5"
+          # size micro ← org.projectfile.deploy.default.site.size
           memory: 256m
     healthcheck:
+      # org.projectfile.health.combined
       test: ["CMD", "healthcheck.d"]
+    # org.projectfile.health.stop-timeout plus 10s
     stop_grace_period: 30s
     labels:
+      # org.projectfile.deploy.default.site.offers.web, to everyone at ${domain}
       traefik.enable: "true"
+      # org.projectfile.deploy.default.site.offers.web, to everyone at ${domain}
       traefik.http.routers.site-web.rule: "Host(`${DOMAIN:?DOMAIN is required}`)"
+      # org.projectfile.deploy.default.site.offers.web, to everyone at ${domain}
       traefik.http.routers.site-web.entrypoints: "websecure"
+      # org.projectfile.deploy.default.site.offers.web, to everyone at ${domain}
       traefik.http.routers.site-web.tls: "true"
+      # org.projectfile.deploy.default.site.offers.web, to everyone at ${domain}
       traefik.http.routers.site-web.service: "site-web"
+      # org.projectfile.deploy.default.site.offers.web, to everyone at ${domain}
       traefik.http.services.site-web.loadbalancer.server.port: "8080"
 ```
 
