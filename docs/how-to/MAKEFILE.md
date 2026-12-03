@@ -1617,6 +1617,10 @@ Run the projectfile’s CI DAG — its goals (or every sink), keeping going past
 
 Refresh the shared grype, trivy, osv and clamav databases
 
+### `documentation-synced`
+
+Regenerate every projectfile-derived document
+
 ### `gixy-checked`
 
 Nginx config checked for misconfigurations
