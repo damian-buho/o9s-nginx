@@ -91,17 +91,17 @@ services:
     # org.projectfile.health.stop-timeout plus 10s
     stop_grace_period: 30s
     labels:
-      # org.projectfile.deploy.default.site.offers.web, to everyone at ${domain}
+      # org.projectfile.deploy.default.site.offers.web, to everyone
       traefik.enable: "true"
-      # org.projectfile.deploy.default.site.offers.web, to everyone at ${domain}
+      # org.projectfile.deploy.default.site.offers.web, to everyone
       traefik.http.routers.site-web.rule: "Host(`${DOMAIN:?DOMAIN is required}`)"
-      # org.projectfile.deploy.default.site.offers.web, to everyone at ${domain}
+      # org.projectfile.deploy.default.site.offers.web, to everyone
       traefik.http.routers.site-web.entrypoints: "websecure"
-      # org.projectfile.deploy.default.site.offers.web, to everyone at ${domain}
+      # org.projectfile.deploy.default.site.offers.web, to everyone
       traefik.http.routers.site-web.tls: "true"
-      # org.projectfile.deploy.default.site.offers.web, to everyone at ${domain}
+      # org.projectfile.deploy.default.site.offers.web, to everyone
       traefik.http.routers.site-web.service: "site-web"
-      # org.projectfile.deploy.default.site.offers.web, to everyone at ${domain}
+      # org.projectfile.deploy.default.site.offers.web, to everyone
       traefik.http.services.site-web.loadbalancer.server.port: "8080"
 ```
 
