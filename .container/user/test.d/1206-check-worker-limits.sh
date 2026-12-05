@@ -19,8 +19,8 @@ do
     continue
   fi
   GOT="$(
-    ulimit -Hn "${HARD}"
     ulimit -Sn "${HARD}"
+    ulimit -Hn "${HARD}"
     O9S_NGINX_WORKER_RLIMIT_NOFILE="${RLIMIT}" O9S_NGINX_WORKER_CONNECTIONS="${CONNS}"
     # shellcheck source=/dev/null
     . "${SCRIPT}"
