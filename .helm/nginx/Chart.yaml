@@ -10,8 +10,8 @@ apiVersion: v2
 name: nginx
 description: nginx web server
 type: application
-version: 0.27.0
-appVersion: 0.27.0
+version: 0.28.0
+appVersion: 0.28.0
 kubeVersion: '>=1.30.0-0'
 sources:
   - https://kiota.ch/o9s/nginx
@@ -41,5 +41,5 @@ dependencies:
 annotations:
   artifacthub.io/images: |
     - name: nginx
-      image: docker.io/damianbuho/o9s-nginx:0.27.0
+      image: docker.io/damianbuho/o9s-nginx:0.28.0
   artifacthub.io/license: MIT
