@@ -13,12 +13,12 @@ WANT='X-Real-IP'
 RAW_CHAIN='http_x_forwarded_for'
 RESOLVED="\$remote_addr;"
 
-if grep --fixed-strings "${WANT}" "${TEMPLATE}" | grep --quiet --fixed-strings "${RAW_CHAIN}"; then
+if grep --quiet --fixed-strings "${RAW_CHAIN}" < <(grep --fixed-strings "${WANT}" "${TEMPLATE}"); then
   echo "FATAL: X-Real-IP still reads the raw chain" >&2
   exit 1
 fi
 
-if ! grep --fixed-strings "${WANT}" "${TEMPLATE}" | grep --quiet --fixed-strings "${RESOLVED}"; then
+if ! grep --quiet --fixed-strings "${RESOLVED}" < <(grep --fixed-strings "${WANT}" "${TEMPLATE}"); then
   echo "FATAL: X-Real-IP must come from \$remote_addr" >&2
   exit 1
 fi
