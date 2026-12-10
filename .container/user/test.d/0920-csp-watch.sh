@@ -11,33 +11,29 @@ set -eou pipefail
 WORKDIR="$(mktemp --directory)"
 trap 'rm --recursive --force "${WORKDIR}"' EXIT
 
-mkdir -p "${WORKDIR}/bin" "${WORKDIR}/state" "${WORKDIR}/parent/real1" "${WORKDIR}/parent/real2" "${WORKDIR}/csp" "${WORKDIR}/flat"
-export PATH="${WORKDIR}/bin:${PATH}"
+mkdir -p "${WORKDIR}/state" "${WORKDIR}/parent/real1" "${WORKDIR}/parent/real2" "${WORKDIR}/csp" "${WORKDIR}/flat"
 export MARKER="${WORKDIR}/calls.txt"
 export B19_HOME="${WORKDIR}"
 export B19_RUNTIME_PATH="${WORKDIR}/run-staged"  # own b19-exec claims: the container's csp-watch keeps its name
 
-cat > "${WORKDIR}/bin/parallel-j2" <<'EOF'
-#!/usr/bin/env bash
-echo "render $1" >> "${MARKER}"
-EOF
-cat > "${WORKDIR}/bin/nginx" <<'EOF'
-#!/usr/bin/env bash
-echo "nginx $*" >> "${MARKER}"
-if [ "${1}" = "-t" ]; then
-  if [ "${NGINX_TEST_OK:-Y}" = "Y" ]; then
-    echo "nginx: configuration file test is successful"
-    exit 0
+# Exported function stubs: a script stub on a noexec /tmp is skipped by the PATH search
+parallel-j2() { echo "render $1" >> "${MARKER}"; }
+nginx() {
+  echo "nginx $*" >> "${MARKER}"
+  if [ "${1}" = "-t" ]; then
+    if [ "${NGINX_TEST_OK:-Y}" = "Y" ]; then
+      echo "nginx: configuration file test is successful"
+      return 0
+    fi
+    echo "nginx: configuration file test failed" >&2
+    return 1
   fi
-  echo "nginx: configuration file test failed" >&2
-  exit 1
-fi
-if [ "${1}" = "-s" ]; then
-  echo "policy ${O9S_NGINX_CSP_SCRIPT_SRC:-}" >> "${MARKER}"
-fi
-exit 0
-EOF
-chmod +x "${WORKDIR}/bin/parallel-j2" "${WORKDIR}/bin/nginx"
+  if [ "${1}" = "-s" ]; then
+    echo "policy ${O9S_NGINX_CSP_SCRIPT_SRC:-}" >> "${MARKER}"
+  fi
+  return 0
+}
+export -f parallel-j2 nginx
 
 b19-log() { printf '%s %s %s\n' "$1" "$2" "${3:-}"; }
 # Polls until an inotifywait on $1 holds a watch: the watcher has taken its baseline and armed

@@ -17,18 +17,15 @@ fi
 WORKDIR="$(mktemp --directory)"
 trap 'rm --recursive --force "${WORKDIR}"' EXIT
 
-mkdir -p "${WORKDIR}/bin" "${WORKDIR}/parent/real1" "${WORKDIR}/parent/real2"
+mkdir -p "${WORKDIR}/parent/real1" "${WORKDIR}/parent/real2"
 ln -s "real1" "${WORKDIR}/parent/link"
 echo "one" > "${WORKDIR}/parent/real1/page.html"
 echo "two" > "${WORKDIR}/parent/real2/page.html"
 
-cat > "${WORKDIR}/bin/compress-static-assets" <<'EOF'
-#!/usr/bin/env bash
-echo "$1" >> "${WATCH_CALLS}"
-EOF
-chmod +x "${WORKDIR}/bin/compress-static-assets"
+# Exported function stub: a script stub on a noexec /tmp is skipped by the PATH search
+compress-static-assets() { echo "$1" >> "${WATCH_CALLS}"; }
+export -f compress-static-assets
 
-export PATH="${WORKDIR}/bin:${PATH}"
 export WATCH_CALLS="${WORKDIR}/calls.txt"
 export B19_HOME="${WORKDIR}"
 export O9S_NGINX_PRECOMPRESS_ENABLED=Y
