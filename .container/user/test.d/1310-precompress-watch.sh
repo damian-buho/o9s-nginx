@@ -36,11 +36,29 @@ export O9S_NGINX_PRECOMPRESS_ENTRYPOINT_ENABLED=Y
 export O9S_NGINX_PRECOMPRESS_WATCH_ENABLED=Y
 export O9S_NGINX_PRECOMPRESS_DIR="${WORKDIR}/parent/link"
 
+# Polls until an inotifywait on $1 holds a watch: the watcher has taken its baseline and armed
+wait_armed() {
+  local deadline=$((SECONDS + 60)) proc
+  while [ "${SECONDS}" -lt "${deadline}" ]; do
+    for proc in /proc/[0-9]*; do
+      [ "$(cat "${proc}/comm" 2>/dev/null)" = "inotifywait" ] || continue
+      grep --quiet --no-messages --text --fixed-strings "$1" "${proc}/cmdline" || continue
+      if grep --quiet --no-messages '^inotify wd:' "${proc}"/fdinfo/*; then
+        echo "armed: ${proc#/proc/} watches $1 after ${SECONDS}s"
+        return 0
+      fi
+    done
+    sleep 0.2
+  done
+  echo "FATAL: no inotify watch on $1 within 60s" >&2
+  exit 1
+}
+
 setsid bash -c '. /entrypoint.d/1310-precompress-watch.sh' &
 WATCHER=$!
 trap 'kill -TERM -- -"${WATCHER}" 2>/dev/null; rm --recursive --force "${WORKDIR}"' EXIT
 
-sleep 2  # let the watcher arm its inotifywait
+wait_armed "${WORKDIR}/parent"
 
 if [ -f "${WATCH_CALLS}" ]; then
   echo "FATAL: watcher recompressed at arm time instead of baselining" >&2

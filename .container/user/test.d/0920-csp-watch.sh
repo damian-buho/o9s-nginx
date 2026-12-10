@@ -40,6 +40,23 @@ EOF
 chmod +x "${WORKDIR}/bin/parallel-j2" "${WORKDIR}/bin/nginx"
 
 b19-log() { printf '%s %s %s\n' "$1" "$2" "${3:-}"; }
+# Polls until an inotifywait on $1 holds a watch: the watcher has taken its baseline and armed
+wait_armed() {
+  local deadline=$((SECONDS + 60)) proc
+  while [ "${SECONDS}" -lt "${deadline}" ]; do
+    for proc in /proc/[0-9]*; do
+      [ "$(cat "${proc}/comm" 2>/dev/null)" = "inotifywait" ] || continue
+      grep --quiet --no-messages --text --fixed-strings "$1" "${proc}/cmdline" || continue
+      if grep --quiet --no-messages '^inotify wd:' "${proc}"/fdinfo/*; then
+        echo "armed: ${proc#/proc/} watches $1 after ${SECONDS}s"
+        return 0
+      fi
+    done
+    sleep 0.2
+  done
+  echo "FATAL: no inotify watch on $1 within 60s" >&2
+  exit 1
+}
 # shellcheck disable=SC2059 # stub replays the gettext format contract
 _p() { printf -- "$1" "${@:2}"; }
 
@@ -63,7 +80,7 @@ export O9S_NGINX_CSP_WATCH_DEBOUNCE=1
 . /entrypoint.d/0920-csp-watch.sh
 trap 'b19-exec --stop csp-watch || true; trap - HUP; rm --recursive --force "${WORKDIR}"' EXIT
 
-sleep 3
+wait_armed "${WORKDIR}/parent"
 if [ -f "${MARKER}" ]; then
   echo "FATAL: watcher reloaded at arm time instead of baselining" >&2
   exit 1
@@ -115,7 +132,7 @@ echo "$$" > "${B19_RUNTIME_PATH}/nginx.pid"
 . /entrypoint.d/0920-csp-watch.sh
 trap 'b19-exec --stop csp-watch || true; trap - HUP; rm --recursive --force "${WORKDIR}"' EXIT
 
-sleep 2
+wait_armed "${WORKDIR}/flat"
 if [ -f "${MARKER}" ]; then
   echo "FATAL: flat watcher reloaded at arm time" >&2
   exit 1
