@@ -43,5 +43,5 @@ keywords:
   - web-server
   - websocket
   - zstd
-version: 0.28.1
-date-released: "2026-12-10"
+version: 0.28.2
+date-released: "2026-12-17"
